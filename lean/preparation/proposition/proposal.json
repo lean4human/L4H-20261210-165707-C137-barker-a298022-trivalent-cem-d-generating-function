@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be the graph of the prismatic pentagonal tiling (the cem-d net), dual to the elongated triangular tiling $3^3.4^2$. Equivalently, use the graph with vertices $S(m,k)$, $U(m,k)$ and $D(m,k)$ for $m,k\\in\\mathbb{Z}$, representing a square, an upward triangle and a downward triangle of the elongated triangular tiling, respectively.",
+      "id": "dual-tiling-model",
+      "lean_fragment": "inductive CemDVertex\n  | S (m k : ℤ)\n  | U (m k : ℤ)\n  | D (m k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $m,k\\in\\mathbb{Z}$, its undirected edges join these pairs:\n\n- $S(m,k)$ and $S(m,k+1)$\n- $S(m,k)$ and $U(m,k)$\n- $S(m,k)$ and $D(m-1,k)$\n- $U(m,k)$ and $D(m,k)$\n- $U(m,k)$ and $D(m,k-1)$",
+      "id": "undirected-adjacency",
+      "lean_fragment": "private def cemDAdjacent : CemDVertex → CemDVertex → Prop\n  | .S m k, .S p q => m = p ∧ (k = q + 1 ∨ q = k + 1)\n  | .S m k, .U p q => m = p ∧ k = q\n  | .U m k, .S p q => m = p ∧ k = q\n  | .S m k, .D p q => m = p + 1 ∧ k = q\n  | .D m k, .S p q => p = m + 1 ∧ k = q\n  | .U m k, .D p q => m = p ∧ (q = k - 1 ∨ q = k)\n  | .D m k, .U p q => m = p ∧ (k = q - 1 ∨ k = q)\n  | _, _ => False\n\ndef cemDGraph : SimpleGraph CemDVertex where\n  Adj := cemDAdjacent\n  symm := ⟨by intro u v h; cases u <;> cases v <;> simp only [cemDAdjacent] at * <;> omega⟩\n  loopless := ⟨by intro u h; cases u <;> simp only [cemDAdjacent] at h <;> omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 0$, let $a(n)$ count the vertices at graph distance exactly $n$ from the trivalent vertex $U(0,0)$. Prove the following identity in the ring $\\mathbb{Z}[[x]]$ of formal power series.",
+      "id": "trivalent-distance-shell",
+      "lean_fragment": "def cemDRoot : CemDVertex := .U 0 0\n\nnoncomputable def cemDShell (n : ℕ) : ℕ :=\n  Set.ncard {v | cemDGraph.dist cemDRoot v = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(1-x)^2(1+x+x^2)\\sum_{n=0}^{\\infty}a(n)x^n\n=1+2x+4x^2+4x^3+3x^4+2x^5-2x^8\n$$",
+      "id": "integer-formal-series-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - PowerSeries.X)^2 * (1 + PowerSeries.X + PowerSeries.X^2) *\n    (PowerSeries.mk fun n => (cemDShell n : ℤ)) =\n  1 + 2*PowerSeries.X + 4*PowerSeries.X^2 + 4*PowerSeries.X^3 +\n    3*PowerSeries.X^4 + 2*PowerSeries.X^5 - 2*PowerSeries.X^8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The listed pairs specify all edges of the graph. The denominator in Barker’s generating function has degree-zero coefficient one, so the displayed identity is equivalent to his quotient as a formal power series.",
+      "id": "exhaustive-edges-and-unit-denominator",
+      "lean_fragment": "(1 - PowerSeries.X)^2 * (1 + PowerSeries.X + PowerSeries.X^2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5a4fd2ac62d9a9e45080204b7263a5a84fafc4e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the complete integer formal power series identity. The fixed upstream result applies after a graph isomorphism preserving tile type, strip coordinates and the root transports the shell cardinalities.",
+      "credit": "N. J. A. Sloane authored OEIS A298022. Colin Barker proposed the generating function on 22 January 2018. TrureTuring supplies the existing formal proof in ElongatedTriangularDualCoordination.result.",
+      "motivation": "The coordination sequence measures the growth of graph distance shells about a trivalent vertex in the prismatic pentagonal tiling. Its generating function encodes the exact shell size at every radius.",
+      "statement": "Let $G$ be the graph of the prismatic pentagonal tiling (the cem-d net), dual to the elongated triangular tiling $3^3.4^2$. Equivalently, use the graph with vertices $S(m,k)$, $U(m,k)$ and $D(m,k)$ for $m,k\\in\\mathbb{Z}$, representing a square, an upward triangle and a downward triangle of the elongated triangular tiling, respectively. For every $m,k\\in\\mathbb{Z}$, its undirected edges join these pairs:\n\n- $S(m,k)$ and $S(m,k+1)$\n- $S(m,k)$ and $U(m,k)$\n- $S(m,k)$ and $D(m-1,k)$\n- $U(m,k)$ and $D(m,k)$\n- $U(m,k)$ and $D(m,k-1)$\n\nFor every $n\\ge 0$, let $a(n)$ count the vertices at graph distance exactly $n$ from the trivalent vertex $U(0,0)$. Prove the following identity in the ring $\\mathbb{Z}[[x]]$ of formal power series.\n\n$$\n(1-x)^2(1+x+x^2)\\sum_{n=0}^{\\infty}a(n)x^n\n=1+2x+4x^2+4x^3+3x^4+2x^5-2x^8\n$$",
+      "title": "Barker’s generating function conjecture for the trivalent coordination sequence of the prismatic pentagonal tiling"
+    },
+    "zh": {
+      "contribution": "冻结目标在整数形式幂级数环中表述完整恒等式。保留面型、条带坐标和根顶点的图同构传递距离层基数，因而可以引用固定上游声明。",
+      "credit": "N. J. A. Sloane 建立 OEIS A298022 条目。Colin Barker 于 2018 年 1 月 22 日提出生成函数猜想。已有的 Lean 证明来自 TrureTuring 的 ElongatedTriangularDualCoordination.result。",
+      "motivation": "配位数列刻画棱柱五边形铺砌中以三价顶点为根的图距离层如何增长。生成函数给出每个非负整数半径处的精确顶点数。",
+      "statement": "设 $G$ 为棱柱五边形铺砌（cem-d 网）的图，即细长三角形铺砌 $3^3.4^2$ 的对偶图。用整数坐标表示时，顶点为 $S(m,k)$、$U(m,k)$ 和 $D(m,k)$，其中 $m,k\\in\\mathbb{Z}$，分别代表细长三角形铺砌中的正方形、向上三角形和向下三角形。对每组 $m,k\\in\\mathbb{Z}$，无向边连接以下各对顶点：\n\n- $S(m,k)$ 与 $S(m,k+1)$\n- $S(m,k)$ 与 $U(m,k)$\n- $S(m,k)$ 与 $D(m-1,k)$\n- $U(m,k)$ 与 $D(m,k)$\n- $U(m,k)$ 与 $D(m,k-1)$\n\n对每个非负整数 $n$，令 $a(n)$ 为到三价顶点 $U(0,0)$ 的图距离恰为 $n$ 的顶点数。在形式幂级数环 $\\mathbb{Z}[[x]]$ 中证明下列等式。\n\n$$\n(1-x)^2(1+x+x^2)\\sum_{n=0}^{\\infty}a(n)x^n\n=1+2x+4x^2+4x^3+3x^4+2x^5-2x^8\n$$",
+      "title": "Barker 关于棱柱五边形铺砌三价顶点配位数列的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165707-C137-barker-a298022-trivalent-cem-d-generating-function",
+  "review_scope": {
+    "boundary_cases": "The radius starts at zero, with one root in its shell, and the root has three neighbors. Integer strip coordinates have no truncation. The degree-eight numerator term is retained.",
+    "correspondence": {
+      "conclusion": "The original quotient is equivalent to the frozen equality in PowerSeries ℤ because the denominator is a unit with constant coefficient one.",
+      "correspondence": "The source, manuscript and frozen Lean file refer to the same shell series, and each numerator coefficient and denominator factor matches the original. The existing declaration proves the positive proposition.",
+      "definitions": "The dual graph is the face adjacency graph of the original tiling. Its three vertex constructors, five undirected edge families, root and distance shells match the text and fixed upstream model.",
+      "hypotheses": "Both strip coordinates are unrestricted integers, the five edge patterns are exhaustive, and the root is a triangle. The radius ranges over the natural numbers.",
+      "reviewer": "site-review-ArpZTaf3M0EBVrXrf2U0ngz8DD7rQMnPns_YLdsgGdI",
+      "scope": "This review covers the generating function at OEIS HTML line 266, attributed to Colin Barker. The recurrence at line 268 and the Spezia formula at line 270 have their own source coordinates.",
+      "source_statement": "OEIS A298022 FORMULA lines 264–266 state Colin Barker’s generating function for the sequence defined by the NAME and OFFSET fields."
+    },
+    "dependencies": "The target uses Mathlib SimpleGraph, Set.ncard and PowerSeries. The separate solution imports the fixed TrureTuring declaration and transports distance and shell cardinality along the coordinate isomorphism.",
+    "domains": "Vertices consist of three copies of ℤ × ℤ. Distances and cardinalities are natural numbers. Shell counts become integers as coefficients of a formal power series.",
+    "nonvacuity": "The edge rules give a connected graph of maximum degree four, so every finite-radius shell is finite and its Lean natural cardinality is meaningful. The fixed root is a vertex of degree three.",
+    "preparer": "site-publication-c5a4fd2ac62d9a9e45080204b7263a5a84fafc4e",
+    "reviewer": "site-review-ArpZTaf3M0EBVrXrf2U0ngz8DD7rQMnPns_YLdsgGdI",
+    "source_sha256": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951",
+    "target_digest": "c37d565a50fb02a797045616d2c78a8e9ae838ce170fd41ec9fd1ea473764cd7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A298022, FORMULA. The “G.f.” line immediately after “Conjectures from Colin Barker, Jan 22 2018”. The NAME, OFFSET and COMMENTS fields specify the tiling, trivalent root and starting index.",
+    "path": "README.md",
+    "prior_credit": "Colin Barker conjectured the generating function in Sloane’s OEIS A298022 entry. The Trureturing theorem ElongatedTriangularDualCoordination.result proves his identity for the full sequence at a trivalent vertex.",
+    "revision": "c5a4fd2ac62d9a9e45080204b7263a5a84fafc4e",
+    "sha256": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951"
+  },
+  "source_digest": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951",
+  "sources": {
+    "README.md": {
+      "sha256": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive CemDVertex\n  | S (m k : ℤ)\n  | U (m k : ℤ)\n  | D (m k : ℤ)\n\nprivate def cemDAdjacent : CemDVertex → CemDVertex → Prop\n  | .S m k, .S p q => m = p ∧ (k = q + 1 ∨ q = k + 1)\n  | .S m k, .U p q => m = p ∧ k = q\n  | .U m k, .S p q => m = p ∧ k = q\n  | .S m k, .D p q => m = p + 1 ∧ k = q\n  | .D m k, .S p q => p = m + 1 ∧ k = q\n  | .U m k, .D p q => m = p ∧ (q = k - 1 ∨ q = k)\n  | .D m k, .U p q => m = p ∧ (k = q - 1 ∨ k = q)\n  | _, _ => False\n\ndef cemDGraph : SimpleGraph CemDVertex where\n  Adj := cemDAdjacent\n  symm := ⟨by intro u v h; cases u <;> cases v <;> simp only [cemDAdjacent] at * <;> omega⟩\n  loopless := ⟨by intro u h; cases u <;> simp only [cemDAdjacent] at h <;> omega⟩\n\ndef cemDRoot : CemDVertex := .U 0 0\n\nnoncomputable def cemDShell (n : ℕ) : ℕ :=\n  Set.ncard {v | cemDGraph.dist cemDRoot v = n}\n\ndef wishpool_target_prop : Prop :=\n  (1 - PowerSeries.X)^2 * (1 + PowerSeries.X + PowerSeries.X^2) *\n    (PowerSeries.mk fun n => (cemDShell n : ℤ)) =\n  1 + 2*PowerSeries.X + 4*PowerSeries.X^2 + 4*PowerSeries.X^3 +\n    3*PowerSeries.X^4 + 2*PowerSeries.X^5 - 2*PowerSeries.X^8\n",
+    "state": "preparing",
+    "target_digest": "c37d565a50fb02a797045616d2c78a8e9ae838ce170fd41ec9fd1ea473764cd7"
+  },
+  "target_id": "proposition"
+}
