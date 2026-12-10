@@ -24,6 +24,30 @@
           "value": "这个生成函数确定了 cem-d 网中到三价顶点的每一距离处的精确顶点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The radius starts at zero, with one root in its shell, and the root has three neighbors. Integer strip coordinates have no truncation. The degree-eight numerator term is retained.",
+        "correspondence": {
+          "conclusion": "The original quotient is equivalent to the frozen equality in PowerSeries ℤ because the denominator is a unit with constant coefficient one.",
+          "correspondence": "The source, manuscript and frozen Lean file refer to the same shell series, and each numerator coefficient and denominator factor matches the original. The existing declaration proves the positive proposition.",
+          "definitions": "The dual graph is the face adjacency graph of the original tiling. Its three vertex constructors, five undirected edge families, root and distance shells match the text and fixed upstream model.",
+          "hypotheses": "Both strip coordinates are unrestricted integers, the five edge patterns are exhaustive, and the root is a triangle. The radius ranges over the natural numbers.",
+          "reviewer": "site-review-ArpZTaf3M0EBVrXrf2U0ngz8DD7rQMnPns_YLdsgGdI",
+          "scope": "This review covers the generating function at OEIS HTML line 266, attributed to Colin Barker. The recurrence at line 268 and the Spezia formula at line 270 have their own source coordinates.",
+          "source_statement": "OEIS A298022 FORMULA lines 264–266 state Colin Barker’s generating function for the sequence defined by the NAME and OFFSET fields."
+        },
+        "dependencies": "The target uses Mathlib SimpleGraph, Set.ncard and PowerSeries. The separate solution imports the fixed TrureTuring declaration and transports distance and shell cardinality along the coordinate isomorphism.",
+        "domains": "Vertices consist of three copies of ℤ × ℤ. Distances and cardinalities are natural numbers. Shell counts become integers as coefficients of a formal power series.",
+        "evidence": {
+          "audit_sha256": "be08b59646184ac0ec4a5ce6ae02147f018dd1b17ea64a6462df0e607ca92a18",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4af36a54488924c948414e39f98b3aa847a96f0d82249f6437221a969c2718b9"
+        },
+        "nonvacuity": "The edge rules give a connected graph of maximum degree four, so every finite-radius shell is finite and its Lean natural cardinality is meaningful. The fixed root is a vertex of degree three.",
+        "preparer": "site-publication-c5a4fd2ac62d9a9e45080204b7263a5a84fafc4e",
+        "reviewer": "site-review-ArpZTaf3M0EBVrXrf2U0ngz8DD7rQMnPns_YLdsgGdI",
+        "source_sha256": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951",
+        "target_digest": "c37d565a50fb02a797045616d2c78a8e9ae838ce170fd41ec9fd1ea473764cd7"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "c5a4fd2ac62d9a9e45080204b7263a5a84fafc4e",
         "sha256": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c37d565a50fb02a797045616d2c78a8e9ae838ce170fd41ec9fd1ea473764cd7"
     }
   }
