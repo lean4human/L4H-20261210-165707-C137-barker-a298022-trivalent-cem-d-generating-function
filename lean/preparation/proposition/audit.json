@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strip indices extend through every integer, including zero and negative indices. Distinct constructors give distinct vertices at the same coordinate pair.",
+      "clause": "dual-tiling-model",
+      "conclusion": "The frozen constructors give the entire vertex set of the named dual graph, using the coordinate presentation in the archive and fixed upstream module.",
+      "definitions": "A face of the elongated triangular tiling is a vertex of its dual. The labels S, U and D correspond to a square, an upward triangle and a downward triangle.",
+      "dependencies": "The model uses the A298022 NAME and COMMENTS fields, the archive statement echo, and upstream Vertex at lines 74–78.",
+      "hypotheses": "A298022 NAME fixes the dual of the 3^3.4^2 tiling and COMMENTS identifies the same net as the prismatic pentagonal tiling or cem-d.",
+      "nonvacuity": "The integer coordinate model has the square and both triangular faces at (0,0), and these labels remain distinct as dual vertices.",
+      "quantifiers": "Every integer pair (m,k) indexes one face of each of the three types. Each constructor carries both strip coordinates independently.",
+      "scope_and_credit": "Sloane records the sequence and the tiling of A298022. The explicit square and triangle strip coordinates are the formalization of that geometric setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shifts k+1, k−1 and m−1 are integer shifts across all rows and columns. No listed edge is a loop, and the reverse orientation occurs in Lean.",
+      "clause": "undirected-adjacency",
+      "conclusion": "The seven explicit ordered cases and the false default encode the five listed undirected pairs. The S–D branch uses p=m−1 and the U–D branch uses q=k or k−1 in the same row.",
+      "definitions": "A dual edge joins faces that share a side. Consecutive squares are in one horizontal row, and each square meets one triangle above and one below. Within a triangle band U(m,k) meets D(m,k) and D(m,k−1).",
+      "dependencies": "The fixed upstream adjacency and graph at lines 80–94 provide the same cases. The frozen SimpleGraph supplies symmetry and looplessness.",
+      "hypotheses": "The edge list is exhaustive. In the dual, each of the two horizontal sides of a square meets a triangle, while its vertical sides meet the adjacent squares.",
+      "nonvacuity": "Each S vertex has four distinct neighbors. Each triangle has three, and U(0,0) has neighbors S(0,0), D(0,0) and D(0,−1).",
+      "quantifiers": "Each of the five undirected edge patterns applies independently to every pair of integers m and k. Lean matches constructor pairs and both orientations.",
+      "scope_and_credit": "The strip graph formalizes the dual tiling named in A298022. Barker’s attributed conjecture concerns its generating function at a trivalent vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero shell consists of the root alone. The three neighbors of the root give the first shell of size three, matching the first two OEIS values.",
+      "clause": "trivalent-distance-shell",
+      "conclusion": "The definition gives the coordination number at every radius. Integer translation of both strip coordinates and a half-turn carry any trivalent root to the chosen one.",
+      "definitions": "The fixed root is U(0,0). Lean uses shortest graph distance and Set.ncard of its equality fiber, giving a count for each distance shell.",
+      "dependencies": "A298022 NAME, OFFSET and DATA fix the root type, starting index and initial values. Upstream root, distance and a at lines 96–103 are the same definitions under the coordinate map.",
+      "hypotheses": "The specified graph is connected and locally finite. Two-edge paths via D change the U column by one, and paths via S then D move between consecutive U rows. Every S and D attaches to a U.",
+      "nonvacuity": "A graph of maximum degree four has finite balls at each finite radius. Hence each distance fiber is finite and Set.ncard is the actual number of vertices.",
+      "quantifiers": "The radius n ranges over all natural numbers, starting at zero as in the OEIS offset. Every vertex at distance exactly n is counted.",
+      "scope_and_credit": "The target concerns the A298022 trivalent sequence. A298024 refers to the distinct tetravalent-root sequence in the same tiling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficients in degrees six and seven of the numerator are zero, while degree eight has coefficient −2. The equality also fixes every coefficient above degree eight.",
+      "clause": "integer-formal-series-identity",
+      "conclusion": "Barker’s numerator has coefficients 1, 2, 4, 4, 3 and 2 in degrees zero through five, then −2 in degree eight. The frozen equality multiplies the series by the two original denominator factors.",
+      "definitions": "The coefficient ring is the integers. The term a(n) is the natural shell cardinality cast to ℤ, and Lean PowerSeries.X is the formal variable x.",
+      "dependencies": "A298022 FORMULA line 266 gives the quotient. The fixed upstream result at lines 459–476 proves the same equality on the matching graph and shell series.",
+      "hypotheses": "The fixed graph and root determine all coefficients. The series is formal, so neither a convergence requirement nor a value of x enters the proposition.",
+      "nonvacuity": "The power series has constant coefficient one because the root is the entire zero shell. Its product with the denominator has constant coefficient one as required.",
+      "quantifiers": "The power-series equality accounts for every coefficient at n from zero onward. Lean mk uses the whole natural-number-indexed shell function.",
+      "scope_and_credit": "The positive direction proves Colin Barker’s 22 January 2018 generating function. The recurrence at line 268 and Spezia’s closed form at line 270 are independent claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both denominator factors have constant coefficient one. This makes the formal quotient well-defined beginning at degree zero.",
+      "clause": "exhaustive-edges-and-unit-denominator",
+      "conclusion": "Multiplication by the unit turns Barker’s quotient into the frozen identity. Multiplication by its inverse recovers the quotient for the identical shell series.",
+      "definitions": "The denominator is the integer formal series (1−x)^2(1+x+x^2). The edge cases and the false default implement the manuscript’s exhaustive edge convention.",
+      "dependencies": "This equivalence uses the formal-series unit criterion and the denominator printed in A298022. The numerator and series are anchored by the preceding clause.",
+      "hypotheses": "The denominator has constant coefficient one, so it is a unit in the integer formal power series ring. The equality uses ordinary multiplication in that ring.",
+      "nonvacuity": "The denominator is an explicit unit in a nontrivial ring, and the graph is explicitly specified by the admissible edge patterns.",
+      "quantifiers": "The exhaustive edge convention applies to all vertices, and clearing the denominator preserves the full identity across all coefficient indices.",
+      "scope_and_credit": "Denominator clearing is the presentation of Barker’s OEIS formula in Lean. The claim still refers to the one stated generating function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4af36a54488924c948414e39f98b3aa847a96f0d82249f6437221a969c2718b9",
+  "repository": "lean4human/L4H-20261210-165707-C137-barker-a298022-trivalent-cem-d-generating-function",
+  "reviewer_operation": "site-review-ArpZTaf3M0EBVrXrf2U0ngz8DD7rQMnPns_YLdsgGdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A298022 NAME, OFFSET, DATA and COMMENTS identify the dual graph, its trivalent root and the radius-zero convention. Barker’s FORMULA at lines 264–266 is completely captured by the frozen strip graph, root, distance-shell count and power-series identity. The unit-denominator equivalence preserves every coefficient. The adjacent recurrence at line 268 and the Spezia formula at line 270 are separately attributed statements with distinct scopes.",
+  "source_digest": "db21060fd20389c1003f1d7a91ca00868268bbbf45942af74743be57d4577951",
+  "target_id": "proposition"
+}
