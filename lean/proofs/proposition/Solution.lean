@@ -23,10 +23,16 @@ private def cemDIso : cemDGraph ≃g graph where
 private theorem cemDDistance_eq (v : CemDVertex) :
     distance (cemDVertexEquiv v) = cemDGraph.dist cemDRoot v := by
   change graph.dist (cemDIso cemDRoot) (cemDIso v) = _
-  first
-  | exact cemDIso.dist_eq _ _
-  | exact (cemDIso.dist_eq _ _).symm
-  | exact?
+  rw [SimpleGraph.dist_eq_sInf, SimpleGraph.dist_eq_sInf]
+  congr 1
+  ext length
+  constructor
+  · rintro ⟨w,rfl⟩
+    have hroot : cemDIso.symm (cemDIso cemDRoot) = cemDRoot := cemDIso.symm_apply_apply _
+    have hv : cemDIso.symm (cemDIso v) = v := cemDIso.symm_apply_apply _
+    exact ⟨(w.map cemDIso.symm.toHom).copy hroot hv, by simp⟩
+  · rintro ⟨w,rfl⟩
+    exact ⟨w.map cemDIso.toHom, by simp⟩
 
 private theorem cemDShell_eq (n : ℕ) : cemDShell n = a n := by
   have hImage : (cemDVertexEquiv '' {v | cemDGraph.dist cemDRoot v = n}) =
